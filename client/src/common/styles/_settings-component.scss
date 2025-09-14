@@ -1,0 +1,191 @@
+@use "../../common/styles/variables.scss" as *;
+
+@mixin settings-component {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  padding: 1.5rem;
+
+  &-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+
+    h2 {
+      font-size: 1rem;
+      font-weight: 500;
+      color: $text-primary;
+      margin: 0;
+    }
+
+    .p-button {
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+    }
+  }
+
+  &-table {
+    .p-datatable-wrapper {
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .p-datatable-thead > tr > th {
+      background: white;
+      border-width: 0 0 1px 0;
+      border-color: $border-light;
+      padding: 0.75rem 1rem;
+      font-weight: 500;
+      color: $text-primary;
+      font-size: 0.875rem;
+
+      &:first-child {
+        padding-left: 1.5rem;
+      }
+
+      &:last-child {
+        padding-right: 1.5rem;
+      }
+    }
+
+    .p-datatable-tbody > tr {
+      > td {
+        border: none;
+        padding: 0.75rem 1rem;
+        font-size: 0.875rem;
+
+        &:first-child {
+          padding-left: 1.5rem;
+        }
+
+        &:last-child {
+          padding-right: 1.5rem;
+        }
+      }
+
+      &:not(:last-child) > td {
+        border-bottom: 1px solid $border-light;
+      }
+
+      &:hover {
+        background-color: rgba($primary-color, 0.02);
+      }
+    }
+  }
+
+  &-actions {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  &-dialog {
+    .p-dialog-header {
+      padding: 1.25rem;
+      border-bottom: 1px solid $border-light;
+
+      .p-dialog-title {
+        font-size: 1.125rem;
+        font-weight: 500;
+      }
+
+      .p-dialog-header-icon {
+        width: 2rem;
+        height: 2rem;
+        border-radius: 50%;
+        
+        &:hover {
+          background: rgba(0, 0, 0, 0.04);
+        }
+      }
+    }
+
+    .p-dialog-content {
+      padding: 1.5rem;
+    }
+  }
+
+  &-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    width: 400px;
+
+    &-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+
+      label {
+        font-size: 0.875rem;
+        color: $text-secondary;
+        font-weight: 400;
+      }
+
+      .p-inputtext,
+      .p-inputtextarea {
+        width: 100%;
+        padding: 0.5rem 0.75rem;
+        border: 1px solid #dfe7ef;
+        border-radius: 4px;
+        font-size: 0.875rem;
+        background: #fff;
+        transition: all 0.2s;
+
+        &:hover {
+          border-color: $primary-color;
+        }
+
+        &:focus {
+          border-color: $primary-color;
+          box-shadow: 0 0 0 1px rgba($primary-color, 0.2);
+        }
+      }
+
+      .p-inputtext {
+        height: 36px;
+        padding: 0 0.75rem;
+      }
+    }
+
+    &-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid $border-light;
+
+      .p-button {
+        min-width: 100px;
+        height: 36px;
+        font-size: 0.875rem;
+        padding: 0 1rem;
+        border-radius: 4px;
+        font-weight: 500;
+
+        &.p-button-outlined {
+          border: 1px solid #dfe7ef;
+          color: $text-secondary;
+          background: #fff;
+
+          &:hover {
+            background: rgba(0, 0, 0, 0.04);
+            border-color: #dfe7ef;
+          }
+        }
+
+        &.p-button-info {
+          background: $primary-color;
+
+          &:hover {
+            background: $primary-color;
+          }
+        }
+      }
+    }
+  }
+}

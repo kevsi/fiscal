@@ -1,0 +1,120 @@
+@use "./common/styles/variables.scss" as *;
+@use "sass:color";
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+
+html, body {
+  font-size: 16px;
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden; /* Empêcher le défilement global */
+}
+
+body {
+  font-family: $font-family-base;
+  background-color: $background-color;
+  color: $text-primary;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// Prime React global overrides
+.p-component {
+  font-family: $font-family-base !important;
+}
+
+.p-menu-list, .p-dropdown-items {
+  padding-left: 0;
+}
+
+// Personnalisation des composants PrimeReact
+.p-button {
+  &.p-button-primary {
+    background-color: $primary-color;
+    border-color: $primary-color;
+    
+    &:enabled:hover {
+      background-color: color.adjust($primary-color, $lightness: -10%);
+      border-color: color.adjust($primary-color, $lightness: -10%);
+    }
+  }
+  
+  &.p-button-secondary {
+    background-color: $secondary-color;
+    border-color: $secondary-color;
+    
+    &:enabled:hover {
+      background-color: color.adjust($secondary-color, $lightness: -10%);
+      border-color: color.adjust($secondary-color, $lightness: -10%);
+    }
+  }
+}
+
+// Personnalisation du ProgressSpinner
+.p-progress-spinner-circle {
+  stroke-linecap: round;
+}
+
+.Welcome {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: $background-color;
+  padding: $spacing-md;
+  
+  &-container {
+    width: 100%;
+    max-width: 420px;
+  }
+  
+  &-content {
+    background-color: $surface-color;
+    padding: $spacing-2xl $spacing-xl;
+    border-radius: $border-radius-xl;
+    box-shadow: $shadow-base;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(to right, $secondary-color, $primary-color);
+    }
+  }
+  
+  &-title {
+    text-align: center;
+    font-size: $font-size-2xl;
+    font-weight: 600;
+    margin-bottom: $spacing-2xl;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    
+    span {
+      color: $secondary-color;
+      
+      &.highlight {
+        color: $primary-color;
+      }
+    }
+  }
+  
+  .Loader {
+    margin-top: $spacing-md;
+    margin-bottom: $spacing-md;
+  }
+}

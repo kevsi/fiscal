@@ -1,0 +1,73 @@
+@use "../../common/styles/variables.scss" as *;
+
+.Settings {
+  padding: 2rem;
+  background: #f8f9fa;
+  min-height: 100%;
+
+  &-header {
+    margin-bottom: 2rem;
+
+    h1 {
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: $text-primary;
+      margin: 0;
+    }
+  }
+
+  &-content {
+    .p-tabview {
+      .p-tabview-nav {
+        border: none;
+        padding: 0 1px;
+
+        li {
+          margin-right: 0.5rem;
+
+          .p-tabview-nav-link {
+            background: white;
+            border: none;
+            border-radius: 6px;
+            padding: 0.75rem 1.25rem;
+            font-weight: 500;
+            color: $text-secondary;
+            transition: all 0.2s;
+
+            &:hover {
+              background: rgba($primary-color, 0.04);
+              color: $primary-color;
+            }
+
+            &:focus {
+              box-shadow: none;
+            }
+          }
+
+          &.p-highlight .p-tabview-nav-link {
+            background: $primary-color;
+            color: white;
+          }
+        }
+      }
+
+      .p-tabview-panels {
+        padding: 2rem 0 0;
+        background: transparent;
+        border: none;
+      }
+    }
+  }
+
+  &-section {
+    > * + * {
+      margin-top: 2rem;
+    }
+  }
+
+  &-divider {
+    height: 1px;
+    background: $border-light;
+    margin: 2rem 0;
+  }
+}

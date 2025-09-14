@@ -1,0 +1,22 @@
+@use "../../common/styles/variables.scss" as *;
+
+.MainLayout {
+  display: flex;
+  height: 100vh; /* Utiliser height au lieu de min-height */
+  background-color: $background-color;
+  overflow: hidden; /* Empêcher le défilement global */
+
+  &-sidebar {
+    flex-shrink: 0;
+    width: $sidebar-width; /* Réserver l'espace pour la sidebar */
+  }
+
+  &-content {
+    flex: 1;
+    padding: $spacing-xl;
+    overflow-y: auto; /* Permettre le défilement du contenu principal */
+    height: 100vh; /* S'assurer que la hauteur est fixée */
+    box-sizing: border-box; /* Inclure le padding dans la hauteur */
+    margin-left: $sidebar-width; /* Décaler le contenu pour éviter qu'il soit sous la sidebar */
+  }
+}

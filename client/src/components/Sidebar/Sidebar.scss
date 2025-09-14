@@ -1,0 +1,161 @@
+@use "../../common/styles/variables.scss" as *;
+
+.Sidebar {
+  width: $sidebar-width;
+  height: 100vh;
+  background-color: $sidebar-background;
+  display: flex;
+  flex-direction: column;
+  position: fixed; /* Fixer la sidebar */
+  z-index: 1000; /* S'assurer qu'elle est au-dessus des autres éléments */
+  
+  &-header {
+    padding: $spacing-lg $spacing-md;
+    border-bottom: 1px solid rgba($text-light, 0.1);
+  }
+
+  &-title {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: $font-size-lg;
+    font-weight: 600;
+    padding-left: $spacing-md;
+
+    span {
+      color: $text-light;
+
+      &.highlight {
+        color: $primary-color;
+      }
+    }
+  }
+  
+  &-user {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+    padding: $spacing-sm $spacing-md;
+    background-color: rgba($text-light, 0.05);
+    border-radius: $border-radius-base;
+    margin-bottom: $spacing-sm;
+    
+    &-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: rgba($primary-color, 0.2);
+      color: $primary-color;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: $font-size-sm;
+    }
+    
+    &-info {
+      flex: 1;
+      overflow: hidden;
+    }
+    
+    &-name {
+      color: $text-light;
+      font-weight: 500;
+      font-size: $font-size-sm;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    
+    &-role {
+      color: $text-muted;
+      font-size: $font-size-xs;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+  &-nav {
+    flex: 1;
+    padding: $spacing-md 0;
+    overflow-y: auto;
+
+    &-group {
+      margin-bottom: $spacing-xl;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    &-title {
+      padding: $spacing-sm $spacing-xl;
+      margin-bottom: $spacing-sm;
+      color: $text-muted;
+      font-size: $font-size-xs;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    &-item {
+      display: flex;
+      align-items: center;
+      gap: $spacing-sm;
+      padding: $spacing-sm $spacing-xl;
+      color: $text-light;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      opacity: 0.7;
+      font-size: $font-size-sm;
+
+      i {
+        font-size: $font-size-base;
+      }
+
+      &:hover {
+        opacity: 1;
+        background-color: rgba($text-light, 0.05);
+      }
+
+      &.active {
+        opacity: 1;
+        background-color: rgba($text-light, 0.1);
+        font-weight: 500;
+      }
+    }
+  }
+
+  &-footer {
+    padding: $spacing-md;
+    margin-top: auto;
+    border-top: 1px solid rgba($text-light, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+
+    .p-button {
+      // &.p-button-outlined {
+        background-color: rgba($danger-color, 0.1);
+        border-color: rgba($danger-color, 0.3);
+        color: $text-light;
+        padding: $spacing-md $spacing-lg;
+
+        i {
+          color: $danger-color;
+        }
+
+        &:enabled:hover {
+          background-color: $danger-color;
+          border-color: $danger-color;
+          color: $text-light;
+
+          i {
+            color: $text-light;
+          }
+        }
+      // }
+    }
+  }
+}

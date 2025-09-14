@@ -1,0 +1,162 @@
+@use "../../common/styles/variables.scss" as *;
+
+.Dashboard {
+  padding: 2rem;
+  background: #f8f9fa;
+  min-height: 100%;
+
+  &-title {
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: $text-primary;
+    margin: 0 0 2rem;
+  }
+
+  &-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+
+    &-card {
+      &.p-card {
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+
+        .p-card-body {
+          padding: 1.25rem;
+        }
+      }
+
+      &-content {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+
+        i {
+          font-size: 1.5rem;
+          padding: 1rem;
+          border-radius: 8px;
+          color: $primary-color;
+          background: rgba($primary-color, 0.1);
+        }
+
+        div {
+          flex: 1;
+
+          h3 {
+            margin: 0 0 0.5rem;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: $text-primary;
+          }
+
+          p {
+            margin: 0;
+            font-size: 0.875rem;
+            color: $text-secondary;
+          }
+        }
+      }
+    }
+  }
+
+  &-charts {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+
+    &-card {
+      &.p-card {
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+
+        .p-card-body {
+          padding: 1.25rem;
+        }
+      }
+
+      h2 {
+        font-size: 1rem;
+        font-weight: 500;
+        color: $text-primary;
+        margin: 0 0 1.5rem;
+      }
+
+      canvas {
+        max-height: 300px;
+      }
+    }
+  }
+
+  &-table {
+    &.p-card {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+
+      .p-card-body {
+        padding: 1.25rem;
+      }
+    }
+
+    h2 {
+      font-size: 1rem;
+      font-weight: 500;
+      color: $text-primary;
+      margin: 0 0 1.5rem;
+    }
+
+    &-content {
+      .p-datatable-wrapper {
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      .p-datatable-thead > tr > th {
+        background: white;
+        border-width: 0 0 1px 0;
+        border-color: $border-light;
+        padding: 0.75rem 1rem;
+        font-weight: 500;
+        color: $text-primary;
+        font-size: 0.875rem;
+
+        &:first-child {
+          padding-left: 1.5rem;
+        }
+
+        &:last-child {
+          padding-right: 1.5rem;
+        }
+      }
+
+      .p-datatable-tbody > tr {
+        > td {
+          border: none;
+          padding: 0.75rem 1rem;
+          font-size: 0.875rem;
+
+          &:first-child {
+            padding-left: 1.5rem;
+          }
+
+          &:last-child {
+            padding-right: 1.5rem;
+          }
+        }
+
+        &:not(:last-child) > td {
+          border-bottom: 1px solid $border-light;
+        }
+
+        &:hover {
+          background-color: rgba($primary-color, 0.02);
+        }
+      }
+    }
+  }
+}

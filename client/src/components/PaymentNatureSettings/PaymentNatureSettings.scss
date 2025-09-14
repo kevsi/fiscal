@@ -1,0 +1,6 @@
+@use "../../common/styles/variables.scss" as *;
+@use "../../common/styles/settings-component" as *;
+
+.PaymentNatureSettings {
+  @include settings-component;
+}

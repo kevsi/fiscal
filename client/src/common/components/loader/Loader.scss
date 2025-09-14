@@ -1,0 +1,89 @@
+@use "../../styles/variables.scss" as *;
+
+.Loader {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  
+  // Variables par défaut pour le spinner
+  --spinner-color: #{$primary-color};
+  --spinner-stroke-width: 4px;
+  
+  &-spinner {
+    .p-progress-spinner {
+      width: 60px;
+      height: 60px;
+      
+      // Personnalisation des couleurs du spinner
+      .p-progress-spinner-circle {
+        stroke: var(--spinner-color);
+        stroke-dasharray: 89, 200;
+        stroke-dashoffset: 0;
+        stroke-width: var(--spinner-stroke-width);
+        animation-duration: 1.5s;
+      }
+    }
+  }
+  
+  &-text {
+    margin-top: $spacing-md;
+    font-size: $font-size-sm;
+    color: $text-secondary;
+    text-align: center;
+    font-weight: 500;
+  }
+  
+  // Variante pour le loader en plein écran
+  &--fullscreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba($background-color, 0.9);
+    z-index: 9999;
+  }
+  
+  // Variante pour le loader en mode compact
+  &--compact {
+    .p-progress-spinner {
+      width: 40px;
+      height: 40px;
+    }
+    
+    .Loader-text {
+      font-size: $font-size-xs;
+      margin-top: $spacing-sm;
+    }
+  }
+  
+  // Variante avec texte à côté du spinner
+  &--horizontal {
+    flex-direction: row;
+    align-items: center;
+    gap: $spacing-md;
+    
+    .Loader-text {
+      margin-top: 0;
+    }
+  }
+  
+  // Animation pour le texte de chargement
+  @keyframes pulse {
+    0% {
+      opacity: 0.6;
+    }
+    50% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0.6;
+    }
+  }
+  
+  &-text {
+    animation: pulse 2s infinite ease-in-out;
+  }
+}

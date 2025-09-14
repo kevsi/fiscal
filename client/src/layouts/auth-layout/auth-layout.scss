@@ -1,0 +1,186 @@
+@use "../../common/styles/variables.scss" as *;
+@use "sass:color";
+
+.AuthLayout {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: $background-color;
+  padding: $spacing-md;
+
+  &-container {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  &-content {
+    background-color: $surface-color;
+    padding: $spacing-2xl $spacing-xl;
+    border-radius: $border-radius-xl;
+    box-shadow: $shadow-base;
+  }
+
+  &-title {
+    text-align: center;
+    font-size: $font-size-2xl;
+    font-weight: 600;
+    margin-bottom: $spacing-xl;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+
+    span {
+      color: $secondary-color;
+
+      &.highlight {
+        color: $primary-color;
+      }
+    }
+  }
+  
+  &-setup-message {
+    background-color: rgba($info-color, 0.1);
+    border-radius: $border-radius-base;
+    padding: $spacing-md;
+    margin-bottom: $spacing-xl;
+    display: flex;
+    align-items: flex-start;
+    gap: $spacing-sm;
+    
+    i {
+      color: $info-color;
+      font-size: $font-size-lg;
+      margin-top: 2px;
+    }
+    
+    p {
+      margin: 0;
+      color: $text-secondary;
+      font-size: $font-size-sm;
+      line-height: 1.5;
+    }
+  }
+
+  &-form {
+    &-field {
+      margin-bottom: $spacing-lg;
+
+      label {
+        display: block;
+        margin-bottom: $spacing-xs;
+        color: $text-secondary;
+        font-size: $font-size-sm;
+        font-weight: 500;
+      }
+
+      .input-wrapper {
+        position: relative;
+        width: 100%;
+
+        i {
+          position: absolute;
+          left: 1rem;
+          top: 50%;
+          transform: translateY(-50%);
+          color: $text-secondary;
+          font-size: 1rem;
+          z-index: 1;
+        }
+
+        .p-inputtext {
+          width: 100%;
+          padding: 0.75rem 1rem 0.75rem 2.75rem;
+          font-size: $font-size-base;
+          border: 1px solid $border-color;
+          border-radius: $border-radius-base;
+          background-color: $background-color;
+          transition: all 0.2s ease;
+          
+          &:enabled:hover {
+            border-color: $primary-color;
+          }
+          
+          &:enabled:focus {
+            border-color: $primary-color;
+            box-shadow: 0 0 0 2px rgba($primary-color, 0.1);
+          }
+        }
+
+        .p-password {
+          width: 100%;
+
+          input {
+            width: 100%;
+            padding-right: 2.75rem;
+          }
+
+          span.p-input-icon {
+            top: 1rem;
+            color: $text-secondary;
+          }
+
+          .p-icon-field {
+            width: 100%;
+          }
+        }
+      }
+    }
+    
+    &-error {
+      color: $danger-color;
+      font-size: $font-size-sm;
+      margin-bottom: $spacing-md;
+      padding: $spacing-sm;
+      background-color: rgba($danger-color, 0.1);
+      border-radius: $border-radius-base;
+      text-align: center;
+    }
+    
+    &-loading {
+      margin-top: $spacing-md;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .p-button {
+      margin-top: $spacing-lg;
+      padding: 0.75rem;
+      font-weight: 500;
+      font-size: $font-size-base;
+      border-radius: $border-radius-base;
+      background-color: $secondary-color;
+      border-color: $secondary-color;
+      transition: all 0.2s ease;
+
+      &:enabled:hover {
+        background-color: color.adjust($secondary-color, $lightness: -5%);
+        border-color: color.adjust($secondary-color, $lightness: -5%);
+      }
+
+      &:enabled:active {
+        background-color: color.adjust($secondary-color, $lightness: -10%);
+        border-color: color.adjust($secondary-color, $lightness: -10%);
+      }
+      
+      &:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+      }
+    }
+    
+    // Style pour l'indicateur de force du mot de passe
+    .p-password-meter {
+      margin-top: $spacing-xs;
+      background-color: $border-light;
+      
+      .p-password-strength {
+        &.weak { background-color: $danger-color; }
+        &.medium { background-color: $warning-color; }
+        &.strong { background-color: $success-color; }
+      }
+    }
+  }
+}
